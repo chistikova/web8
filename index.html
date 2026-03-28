@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приветствие и удаление пробелов</title>
+    <script>
+        function displayGreeting() {        //текущая дата
+            const today = new Date();
+            const daysOfWeek = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+            const dayOfWeek = daysOfWeek[today.getDay()];  //название дня недели
+            const months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+            const month = months[today.getMonth()];  //название месяца
+            const dateString = `Сегодня - ${today.getDate()} ${month} ${today.getFullYear()} года, ${today.getHours()}:${today.getMinutes()}:${today.getSeconds()}, ${dayOfWeek}.`;
+            document.getElementById("greeting").textContent = dateString;
+        }
+        function removeSpaces() { //удаление пробелов из строки
+            const inputString = document.getElementById("inputString").value;
+            const resultString = inputString.replace(/\s+/g, ''); //удаляем пробелы
+            document.getElementById("result").textContent = "Результат: " + resultString;
+        }
+    </script>
+</head>
+<body onload="displayGreeting()">
+    <h2 id="greeting"></h2> 
+    <h2>Удаление пробелов</h2>
+    <form>
+        <label for="inputString">Введите строку:</label><br>
+        <input type="text" id="inputString" placeholder="Введите строку"><br><br>
+        <button type="button" onclick="removeSpaces()">Удалить пробелы</button>
+    </form>
+    <p id="result"></p> 
+</body>
+</html>
